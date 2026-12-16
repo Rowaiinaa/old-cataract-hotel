@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Management | Sofitel</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="manage.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <a href="index.html" class="brand">SOFITEL<span>.</span></a>
+
+        <div class="top-actions">
+            <a href="index.html" class="back-link">← Back to Website</a>
+            <button id="themeToggle" class="theme-btn" aria-label="Toggle dark mode">☾</button>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">ADMINISTRATION</p>
+                <h1>Room Management</h1>
+                <p class="subtitle">Manage your hotel's rooms, availability and information.</p>
+            </div>
+
+            <button id="addRoomBtn" class="primary-btn">+ Add New Room</button>
+        </section>
+
+        <section class="stats">
+            <article class="stat-card">
+                <span>Total Rooms</span>
+                <strong id="totalRooms">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Available Rooms</span>
+                <strong id="availableRooms">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Featured Rooms</span>
+                <strong id="featuredRooms">0</strong>
+            </article>
+        </section>
+
+        <section class="management-panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">HOTEL INVENTORY</p>
+                    <h2>All Rooms</h2>
+                </div>
+                <span id="roomCount" class="room-count">0 rooms</span>
+            </div>
+
+            <div class="filters">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search rooms..."
+                    aria-label="Search rooms"
+                >
+
+                <select id="categoryFilter" aria-label="Filter by category">
+                    <option value="">All Categories</option>
+                    <option value="single">Single</option>
+                    <option value="double">Double</option>
+                    <option value="deluxe">Deluxe</option>
+                    <option value="suite">Suite</option>
+                </select>
+
+                <select id="availabilityFilter" aria-label="Filter by availability">
+                    <option value="">All Availability</option>
+                    <option value="true">Available</option>
+                    <option value="false">Unavailable</option>
+                </select>
+            </div>
+
+            <div id="notification" class="notification" role="status"></div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ROOM</th>
+                            <th>CATEGORY</th>
+                            <th>PRICE / NIGHT</th>
+                            <th>CAPACITY</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="roomsTable">
+                        <tr>
+                            <td colspan="6" class="empty-state">Loading rooms...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="roomModal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-heading">
+                <div>
+                    <p class="eyebrow">ROOM DETAILS</p>
+                    <h2 id="modalTitle">Add New Room</h2>
+                </div>
+                <button type="button" id="closeModal" class="close-btn" aria-label="Close">×</button>
+            </div>
+
+            <form id="roomForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="roomName">Room Name *</label>
+                        <input id="roomName" name="name" type="text" required maxlength="80">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" name="category" required>
+                            <option value="">Choose category</option>
+                            <option value="single">Single</option>
+                            <option value="double">Double</option>
+                            <option value="deluxe">Deluxe</option>
+                            <option value="suite">Suite</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="description">Description *</label>
+                        <textarea id="description" name="description" rows="3" required maxlength="500"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Price per Night ($) *</label>
+                        <input id="price" name="price" type="number" min="0" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="capacity">Capacity (Guests) *</label>
+                        <input id="capacity" name="capacity" type="number" min="1" step="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="size">Room Size (m²) *</label>
+                        <input id="size" name="size" type="number" min="1" step="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image">Image URL *</label>
+                        <input id="image" name="image" type="url" placeholder="https://example.com/room.jpg" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="amenities">Amenities</label>
+                        <input id="amenities" name="amenities" type="text" placeholder="Wi-Fi, King Bed, Breakfast">
+                        <small>Separate amenities with commas.</small>
+                    </div>
+                </div>
+
+                <div class="checkbox-row">
+                    <label><input type="checkbox" id="available" checked> Available</label>
+                    <label><input type="checkbox" id="featured"> Featured Room</label>
+                </div>
+
+                <p id="formError" class="form-error" role="alert"></p>
+
+                <div class="form-actions">
+                    <button type="button" id="cancelBtn" class="secondary-btn">Cancel</button>
+                    <button type="submit" id="saveBtn" class="primary-btn">Save Room</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>SOFITEL <span>·</span> Room Administration</p>
+    </footer>
+
+    <script src="manage.js" defer></script>
+</body>
+</html>

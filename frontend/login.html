@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Old Cataract</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&family=Playfair+Display+SC&family=Manrope:wght@400;500;600;700&family=Raleway:wght@400;700&family=Old+Standard+TT&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="login.js" defer></script>
+</head>
+<body>
+    <header class="login-header">
+        <nav class="navbar">
+            <a href="index.html#home" class="logo">OLD CATARACT</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#about">About us</a></li>
+                <li><a href="index.html#contact">Contact us</a></li>
+                <li><a href="index.html#location">Location</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-toggle" aria-label="Change theme"><i class="fa-solid fa-moon"></i></button>
+                <a href="login.html" class="login-link" aria-label="Login" aria-current="page"><i class="fa-regular fa-user"></i></a>
+                <a href="booking.html" class="book-btn">Book Now</a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </nav>
+        <div class="login-hero">
+            <span class="section-label">WELCOME BACK</span>
+            <h1>Sign In To Your Account</h1>
+            <p>Access your reservations and enjoy a smoother stay at Old Cataract.</p>
+        </div>
+    </header>
+
+    <main class="login-main">
+        <section class="login-layout" aria-labelledby="login-title">
+            <div class="login-photo" role="img" aria-label="Old Cataract hotel garden">
+                <div class="login-photo-text">
+                    <span class="section-label">A TIMELESS SANCTUARY</span>
+                    <p>Victorian grandeur and Nubian hospitality, above the Nile.</p>
+                </div>
+            </div>
+
+            <div class="login-card">
+                <form id="loginForm" novalidate>
+                    <span class="section-label">MEMBER LOGIN</span>
+                    <h2 id="login-title">Login</h2>
+                    <p class="login-sub">Enter your email and password to continue.</p>
+
+                    <div class="form-field">
+                        <label for="loginEmail">Email address <span>*</span></label>
+                        <input type="email" id="loginEmail" name="email" placeholder="name@example.com" autocomplete="email" required>
+                        <small class="field-error" id="loginEmailError"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="loginPassword">Password <span>*</span></label>
+                        <div class="password-wrap">
+                            <input type="password" id="loginPassword" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                            <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password" aria-pressed="false">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <small class="field-error" id="loginPasswordError"></small>
+                    </div>
+
+                    <div class="login-options">
+                        <label class="remember"><input type="checkbox" id="rememberMe"> Remember me</label>
+                        <a href="#" id="forgotLink" class="forgot-link">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="login-submit">Login <i class="fa-solid fa-arrow-right"></i></button>
+                    <div class="form-message" id="loginMessage" role="alert" aria-live="polite"></div>
+
+                    <p class="login-switch">New to Old Cataract? <a href="booking.html">Make a reservation</a> or <a href="rooms.html">browse our rooms</a>.</p>
+                    <p class="form-footnote"><i class="fa-solid fa-lock"></i> Front-end demonstration only. No real account is used.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contact">
+        <div class="footer-inner">
+            <a href="index.html#home" class="footer-logo">OLD CATARACT</a>
+            <ul class="f-col f-col-1">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+            </ul>
+            <ul class="f-col f-col-2">
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="booking.html">Reservations</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            <ul class="f-col f-col-3">
+                <li class="f-title"><strong>Contact Info</strong></li>
+                <li class="f-phone"><i class="fa-solid fa-phone"></i>570 055777</li>
+                <li class="f-loc"><i class="fa-solid fa-location-dot"></i>Aswan, Egypt</li>
+            </ul>
+            <ul class="f-col f-col-4">
+                <li>enteremail1@gmail.com</li>
+                <li>enteremail2@gmail.com</li>
+                <li>enteremail3@gmail.com</li>
+            </ul>
+        </div>
+        <div class="footer-bottom">
+            <span class="copyright">&copy; 2026 Old Cataract hotel website. All Rights Reserved.</span>
+            <span class="socials">
+                <a href="https://www.linkedin.com/company/sofitel/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://linktr.ee/SofitelLegendOldCataract" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://linktr.ee/SofitelLegendOldCataract" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            </span>
+        </div>
+    </footer>
+</body>
+</html>

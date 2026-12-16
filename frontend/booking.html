@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation | Old Cataract</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="booking.css">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&family=Playfair+Display+SC&family=Manrope:wght@400;500;600;700&family=Raleway:wght@400;700&family=Old+Standard+TT&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="booking.js" defer></script>
+</head>
+<body>
+    <header class="booking-header">
+        <nav class="navbar">
+            <a href="index.html#home" class="logo">OLD CATARACT</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#about">About us</a></li>
+                <li><a href="index.html#contact">Contact us</a></li>
+                <li><a href="index.html#location">Location</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-toggle" aria-label="Change theme"><i class="fa-solid fa-moon"></i></button>
+                <a href="login.html" class="login-link" aria-label="Login"><i class="fa-regular fa-user"></i></a>
+                <a href="rooms.html" class="book-btn">Our Rooms</a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </nav>
+        <div class="booking-hero">
+            <span class="section-label">YOUR STAY BEGINS HERE</span>
+            <h1>Make A Reservation</h1>
+            <p>Complete your details and prepare for an unforgettable stay at Old Cataract.</p>
+        </div>
+    </header>
+
+    <main class="booking-main">
+        <section class="booking-layout" aria-labelledby="form-title">
+            <div class="booking-intro">
+                <span class="section-label">RESERVATION DETAILS</span>
+                <h2 id="form-title">Book Your Stay</h2>
+                <p>Tell us a little about your visit. Your estimated price will update when you choose your room and dates.</p>
+                <div class="booking-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>No payment is taken online. You pay when you arrive.</span>
+                </div>
+                <div class="booking-photo" role="img" aria-label="Hotel interior"></div>
+            </div>
+
+            <div class="booking-form-card">
+                <form id="bookingForm" novalidate>
+                    <div class="form-section-heading">
+                        <span>01</span>
+                        <div><h3>Guest information</h3><p>Who will be staying with us?</p></div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-field full-width">
+                            <label for="guestName">Full name <span>*</span></label>
+                            <input type="text" id="guestName" name="guestName" placeholder="Enter your full name" autocomplete="name" required minlength="2">
+                            <small class="field-error" id="nameError"></small>
+                        </div>
+                        <div class="form-field full-width">
+                            <label for="guestEmail">Email address <span>*</span></label>
+                            <input type="email" id="guestEmail" name="guestEmail" placeholder="name@example.com" autocomplete="email" required>
+                            <small class="field-error" id="emailError"></small>
+                        </div>
+                        <div class="form-field full-width">
+                            <label for="guestPhone">Phone number <span>*</span></label>
+                            <input type="tel" id="guestPhone" name="guestPhone" placeholder="01012345678" autocomplete="tel" required>
+                            <small class="field-error" id="phoneError"></small>
+                        </div>
+                    </div>
+
+                    <div class="form-section-heading second-heading">
+                        <span>02</span>
+                        <div><h3>Your stay</h3><p>Choose a room and your travel dates.</p></div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-field full-width">
+                            <label for="roomType">Room type <span>*</span></label>
+                            <select id="roomType" name="roomType" required>
+                                <option value="">Select a room</option>
+                            </select>
+                            <small class="field-error" id="roomError"></small>
+                        </div>
+                        <div class="form-field">
+                            <label for="checkIn">Check-in date <span>*</span></label>
+                            <input type="date" id="checkIn" name="checkIn" required>
+                            <small class="field-error" id="checkInError"></small>
+                        </div>
+                        <div class="form-field">
+                            <label for="checkOut">Check-out date <span>*</span></label>
+                            <input type="date" id="checkOut" name="checkOut" required>
+                            <small class="field-error" id="checkOutError"></small>
+                        </div>
+                        <div class="form-field full-width">
+                            <label for="guests">Number of guests <span>*</span></label>
+                            <select id="guests" name="guests" required>
+                            </select>
+                            <small class="field-error" id="guestsError"></small>
+                        </div>
+                    </div>
+
+                    <div class="price-summary" aria-live="polite">
+                        <div class="price-summary-top">
+                            <div><span class="summary-label">ESTIMATED TOTAL</span><p id="priceDetails">Select a room and dates to calculate your stay.</p></div>
+                            <strong id="totalPrice">$0</strong>
+                        </div>
+                        <div class="price-line"><span>Price per night</span><span id="nightlyPrice">—</span></div>
+                        <div class="price-line"><span>Number of nights</span><span id="nightCount">—</span></div>
+                    </div>
+
+                    <button type="submit" class="submit-booking-btn">Confirm Reservation <i class="fa-solid fa-arrow-right"></i></button>
+                    <p class="form-footnote"><i class="fa-solid fa-lock"></i> Your information is used only for this booking.</p>
+                    <div class="form-message" id="formMessage" role="alert" aria-live="polite"></div>
+                </form>
+
+                <section class="confirmation-card" id="confirmationCard" hidden aria-live="polite">
+                    <div class="confirmation-icon"><i class="fa-solid fa-check"></i></div>
+                    <span class="section-label">RESERVATION CONFIRMED</span>
+                    <h2>Thank You, <span id="confirmedName"></span>!</h2>
+                    <p>Your reservation has been saved.</p>
+                    <div class="confirmation-details" id="confirmationDetails"></div>
+                    
+                    <button type="button" class="submit-booking-btn" id="newBookingBtn">Make Another Reservation</button>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contact">
+        <div class="footer-inner">
+            <a href="index.html#home" class="footer-logo">OLD CATARACT</a>
+            <ul class="f-col f-col-1">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+            </ul>
+            <ul class="f-col f-col-2">
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="booking.html">Reservations</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+            <ul class="f-col f-col-3">
+                <li class="f-title"><strong>Contact Info</strong></li>
+                <li class="f-phone"><i class="fa-solid fa-phone"></i>570 055777</li>
+                <li class="f-loc"><i class="fa-solid fa-location-dot"></i>Aswan, Egypt</li>
+            </ul>
+            <ul class="f-col f-col-4">
+                <li>enteremail1@gmail.com</li>
+                <li>enteremail2@gmail.com</li>
+                <li>enteremail3@gmail.com</li>
+            </ul>
+        </div>
+        <div class="footer-bottom">
+            <span class="copyright">&copy; 2026 Old Cataract hotel website. All Rights Reserved.</span>
+            <span class="socials">
+                <a href="https://www.linkedin.com/company/sofitel/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://linktr.ee/SofitelLegendOldCataract" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://linktr.ee/SofitelLegendOldCataract" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            </span>
+        </div>
+    </footer>
+</body>
+</html>
