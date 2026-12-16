@@ -8,7 +8,7 @@ A hotel website where visitors browse rooms and make reservations, and staff man
 |-|-|-|
 |Aly Amr ElSiginy|2406248749|Project setup and database|
 |Esraa Osama AlHindawy|2406245630|Backend REST API|
-|Dana Osama ElManakhly|240644183|Landing page integration|
+|Dana Osama ElManakhly|2406244183|Landing page integration|
 |Logine Mohamed Yakout|2406246574|Rooms listing and details pages|
 |Ganna Ahmad AlGohary|2402249496|Room management page|
 |Rowaina Atef Awny|2406241327|Booking system, testing and submission|
