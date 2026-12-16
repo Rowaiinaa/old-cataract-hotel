@@ -54,13 +54,12 @@ A hotel website where visitors browse rooms and make reservations, and staff man
 
 ## Screenshots
 
-|Page|Light|Dark|
-|-|-|-|
-|Home|!\[](screenshots/home-light.png)|!\[](screenshots/home-dark.png)|
-|Rooms|!\[](screenshots/rooms-light.png)|!\[](screenshots/rooms-dark.png)|
-|Room details|!\[](screenshots/details-light.png)|!\[](screenshots/details-dark.png)|
-|Booking|!\[](screenshots/booking-light.png)|!\[](screenshots/booking-dark.png)|
-|Manage|!\[](screenshots/manage-light.png)|!\[](screenshots/manage-dark.png)|
-
+| Page | Light | Dark |
+|---|---|---|
+| Home | ![](screenshots/home-light.png) | ![](screenshots/home-dark.png) |
+| Rooms | ![](screenshots/rooms-light.png) | ![](screenshots/rooms-dark.png) |
+| Room details | ![](screenshots/roomdetails-light.png) | ![](screenshots/roomdetails-dark.png) |
+| Booking | ![](screenshots/booking-light.png) | ![](screenshots/booking-dark.png) |
+| Manage | ![](screenshots/manage-light.png) | ![](screenshots/manage-dark.png) |
 
 
